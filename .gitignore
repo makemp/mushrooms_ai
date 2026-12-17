@@ -221,3 +221,44 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# mushrooms_ai project specific
+# ---------------------------------------------------------------------------
+
+# Data: images, metadata and splits are large -> not in git.
+# data/reference/ (poisonous/edible lists, lookalike pairs) is small and
+# hand-curated -> versioned.
+data/*
+!data/reference/
+!data/reference/**
+
+# Generated reports (confusion matrices, plots) - keep the folder only
+reports/*
+!reports/.gitkeep
+
+# Model weights, checkpoints, exports
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.mlpackage/
+*.mlmodel
+
+# Experiment tracking / caches
+runs/
+wandb/
+mlruns/
+lightning_logs/
+outputs/
+.huggingface/
+
+# Tool caches
+.pyrefly/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
